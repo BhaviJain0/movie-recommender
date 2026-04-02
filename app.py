@@ -41,10 +41,12 @@ def recommend(movie):
 
 movie_dict = pickle.load(open('movie_dict.pkl','rb'))
 movies = pd.DataFrame(movie_dict)
-similarity = pickle.load(open('similarity.pkl','rb'))
+
 st.title("MOVIE RECOMMENDER SYSTEM")
 selected_movie_name = st.selectbox('Select movie name',movies['title'].values)
 if st.button('Recommend'):
+    with open("similarity.pkl","rb") as f:
+        similarity = pickle.load(f)
     names,posters = recommend(selected_movie_name)
     cols = st.columns(5)
     for i in range(5):
